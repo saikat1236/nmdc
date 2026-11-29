@@ -166,8 +166,8 @@ export function App() {
     const link = e.target.closest('a');
     if (link && link.href) {
       const hrefAttr = link.getAttribute('href');
-      // If target is external or anchor
-      if (!hrefAttr || hrefAttr.startsWith('http') || hrefAttr.startsWith('#') || hrefAttr.startsWith('mailto:') || hrefAttr.startsWith('tel:') || link.target === '_blank') {
+      // If target is external, anchor, or a downloadable document (like PDF)
+      if (!hrefAttr || hrefAttr.startsWith('http') || hrefAttr.startsWith('#') || hrefAttr.startsWith('mailto:') || hrefAttr.startsWith('tel:') || link.target === '_blank' || hrefAttr.toLowerCase().includes('.pdf')) {
         return;
       }
 
