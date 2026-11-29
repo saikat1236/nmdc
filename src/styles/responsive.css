@@ -1,0 +1,402 @@
+/**
+ * NMDC Group Website Clone - Responsive Media Queries
+ * File: css/responsive.css
+ */
+
+/* ==========================================================================
+   Breakpoint: Desktop Small / Tablet Landscape (max-width: 1200px)
+   ========================================================================== */
+@media (max-width: 1200px) {
+  :root {
+    --container-max: 1120px;
+    --section-pad-y: var(--space-2xl);
+  }
+
+  /* About Grid */
+  .about__grid {
+    gap: 3rem;
+  }
+
+  /* Business Units Grid */
+  .bu-grid {
+    gap: 1rem;
+  }
+
+  .bu-card {
+    min-height: 340px;
+    padding: 1.25rem;
+  }
+
+  /* Investor Relations */
+  .investor__grid {
+    gap: 3rem;
+  }
+
+  /* Footer Layout */
+  .footer__inner {
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Nav Drawer */
+  .nav-drawer__grid {
+    gap: 2.5rem 3rem;
+  }
+}
+
+/* ==========================================================================
+   Breakpoint: Tablet Portrait (max-width: 992px)
+   ========================================================================== */
+@media (max-width: 992px) {
+  :root {
+    --header-height: 72px;
+    --header-height-scrolled: 64px;
+    --section-pad-y: var(--space-xl);
+  }
+
+  /* Header adjustments */
+  .site-header {
+    height: var(--header-height);
+  }
+
+  .header__logo svg,
+  .header__logo img {
+    height: 34px;
+  }
+
+  /* Hero adjustments */
+  .hero {
+    height: 90vh;
+    min-height: 540px;
+  }
+
+  .hero__container {
+    padding-bottom: 4rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .hero__description {
+    font-size: 1.05rem;
+  }
+
+  /* About Section: Stack Columns */
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about__visual {
+    aspect-ratio: 16 / 9;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Business Units: 3 Columns on Tablet */
+  .bu-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .bu-card {
+    min-height: 360px;
+  }
+
+  /* Projects Slider */
+  .project-slider {
+    padding-bottom: 4rem;
+  }
+
+  /* Careers Section: Stack Columns */
+  .careers__inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .careers__content {
+    padding: var(--space-2xl) var(--container-pad);
+  }
+
+  .careers__image {
+    min-height: 300px;
+  }
+
+  .careers__image::before {
+    background: linear-gradient(to bottom, var(--clr-daintree) 0%, transparent 60%);
+  }
+
+  /* Investor Relations: Stack Columns */
+  .investor__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .investor__visual {
+    aspect-ratio: 16 / 9;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* News Grid: 2 Columns on Tablet */
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* Footer: 2 Columns on Tablet */
+  .footer__inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem 2rem;
+  }
+
+  /* Navigation Drawer: 2 Columns on Tablet */
+  .nav-drawer__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  .nav-drawer__content {
+    padding: 2.5rem var(--container-pad) 3.5rem;
+  }
+}
+
+/* ==========================================================================
+   Breakpoint: Mobile Landscape & Large Phones (max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  :root {
+    --container-pad: 1.25rem;
+    --section-pad-y: var(--space-xl);
+    --header-height: 64px;
+    --header-height-scrolled: 58px;
+    --ticker-height: 32px;
+  }
+
+  /* Ticker Bar */
+  .ticker-bar {
+    height: var(--ticker-height);
+  }
+
+  .ticker-bar__timestamp {
+    display: none;
+  }
+
+  /* Header */
+  .site-header {
+    height: var(--header-height);
+  }
+
+  .header__actions {
+    gap: 0.85rem;
+  }
+
+  .header__lang {
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .header__logo svg,
+  .header__logo img {
+    height: 30px;
+  }
+
+  /* Hero */
+  .hero {
+    height: auto;
+    min-height: 520px;
+    padding-top: calc(var(--header-height) + var(--ticker-height) + 2rem);
+  }
+
+  .hero__container {
+    padding-bottom: 3.5rem;
+  }
+
+  .hero__title {
+    font-size: clamp(1.85rem, 5.5vw, 2.5rem);
+    line-height: 1.2;
+  }
+
+  .hero__description {
+    font-size: 0.95rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero__scroll-indicator {
+    display: none;
+  }
+
+  /* Business Units: 2 Columns on Mobile */
+  .bu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .bu-card {
+    min-height: 300px;
+    padding: 1.25rem 1rem;
+  }
+
+  .bu-card__title {
+    font-size: 0.95rem;
+  }
+
+  .bu-card__desc {
+    font-size: 0.8rem;
+  }
+
+  /* Projects */
+  .project-card__image {
+    height: 200px;
+  }
+
+  .project-card__content {
+    padding: 1.25rem;
+  }
+
+  /* Investor Relations */
+  .investor__stats {
+    gap: 1.5rem;
+  }
+
+  .investor__stat-num {
+    font-size: 2rem;
+  }
+
+  /* News Grid: 1 Column on Mobile */
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Nav Drawer: 1 Column on Mobile */
+  .nav-drawer__header {
+    padding: 1.25rem var(--container-pad);
+  }
+
+  .nav-drawer__content {
+    padding: 2rem var(--container-pad) 3rem;
+  }
+
+  .nav-drawer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .nav-drawer__col {
+    gap: 2rem;
+  }
+
+  .nav-drawer__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .nav-drawer__footer-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  /* Footer */
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .footer__bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .footer__bottom-links {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Breakpoint: Small Mobile Phones (max-width: 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  :root {
+    --container-pad: 1rem;
+    --section-pad-y: var(--space-lg);
+  }
+
+  /* Business Units: 1 Column on Small Mobile */
+  .bu-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .bu-card {
+    aspect-ratio: auto;
+    min-height: 260px;
+  }
+
+  /* Hero Actions */
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  /* About Badge */
+  .about__visual-badge {
+    bottom: 1rem;
+    left: 1rem;
+    padding: 0.85rem 1.25rem;
+  }
+
+  .about__badge-number {
+    font-size: 1.75rem;
+  }
+
+  /* Investor Stats Grid */
+  .investor__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .investor__actions .btn,
+  .careers__actions .btn,
+  .about__actions .btn {
+    width: 100%;
+  }
+
+  /* News Card */
+  .news-card__image {
+    height: 180px;
+  }
+
+  .news-card__content {
+    padding: 1.15rem;
+  }
+
+  /* Sustainability Section */
+  .section--sustainability {
+    min-height: 320px;
+  }
+
+  .sustainability__title {
+    font-size: 1.75rem;
+  }
+
+  /* Footer brand */
+  .footer__logo {
+    max-width: 180px;
+  }
+}

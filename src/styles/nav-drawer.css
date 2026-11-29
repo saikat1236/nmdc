@@ -1,0 +1,271 @@
+/**
+ * NMDC Group Website Clone - Navigation Drawer Overlay Styles
+ * File: css/nav-drawer.css
+ */
+
+/* ==========================================================================
+   Navigation Drawer Backdrop Overlay (.nav-drawer__overlay)
+   ========================================================================== */
+.nav-drawer__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer-overlay);
+  background-color: rgba(0, 18, 28, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-drawer), visibility var(--transition-drawer);
+}
+
+.nav-drawer__overlay--visible,
+.nav-drawer--open ~ .nav-drawer__overlay,
+body.body--nav-open .nav-drawer__overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Full-Screen Navigation Drawer (#nav-drawer / .nav-drawer)
+   ========================================================================== */
+.nav-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background-color: var(--clr-daintree);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Active Open State */
+.nav-drawer--open,
+.nav-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Drawer Header (Top Bar with Logo and Close Icon) */
+.nav-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem var(--container-pad);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(0, 36, 56, 0.98);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.nav-drawer__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav-drawer__logo svg,
+.nav-drawer__logo img {
+  height: 38px;
+  width: auto;
+}
+
+/* Close Button (#nav-close / .nav-drawer__close) */
+.nav-drawer__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-circle);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.nav-drawer__close svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  transition: transform var(--transition-normal);
+}
+
+.nav-drawer__close:hover {
+  background-color: var(--clr-aqua);
+  border-color: var(--clr-aqua);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* Drawer Main Content Container */
+.nav-drawer__content {
+  flex: 1;
+  padding: 3.5rem var(--container-pad) 4.5rem;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Multi-Column Grid Layout for Desktop */
+.nav-drawer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem 4rem;
+}
+
+/* Nav Column wrapper */
+.nav-drawer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* Navigation Section */
+.nav-drawer__section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Section Category Title */
+.nav-drawer__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: var(--fw-bold);
+  color: var(--clr-aqua);
+  letter-spacing: 1.5px;
+  font-size: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(0, 157, 224, 0.3);
+}
+
+.nav-drawer__title-accent {
+  width: 6px;
+  height: 6px;
+  background-color: var(--clr-aqua);
+  border-radius: var(--radius-xs);
+  display: inline-block;
+}
+
+/* Link List */
+.nav-drawer__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-drawer__item {
+  display: block;
+}
+
+/* Link Element */
+.nav-drawer__link {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  font-weight: var(--fw-medium);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  padding: 0.45rem 0;
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-drawer__link::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 2px;
+  background-color: var(--clr-aqua);
+  margin-right: 0;
+  transition: width var(--transition-fast), margin-right var(--transition-fast);
+}
+
+.nav-drawer__link:hover {
+  color: var(--clr-aqua);
+  transform: translateX(4px);
+}
+
+.nav-drawer__link:hover::before {
+  width: 8px;
+  margin-right: 8px;
+}
+
+.nav-drawer__link--highlight {
+  color: var(--clr-aqua);
+  font-weight: var(--fw-semibold);
+}
+
+/* Drawer Footer Section */
+.nav-drawer__footer {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.nav-drawer__footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.nav-drawer__footer-contact a {
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color var(--transition-fast);
+}
+
+.nav-drawer__footer-contact a:hover {
+  color: var(--clr-aqua);
+}
+
+.nav-drawer__footer-social {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-drawer__social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-circle);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: all var(--transition-fast);
+}
+
+.nav-drawer__social-btn:hover {
+  background-color: var(--clr-aqua);
+  border-color: var(--clr-aqua);
+  color: #ffffff;
+  transform: translateY(-2px);
+}

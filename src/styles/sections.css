@@ -1,0 +1,923 @@
+/**
+ * NMDC Group Website Clone - Homepage Content Sections
+ * File: css/sections.css
+ */
+
+/* ==========================================================================
+   Section Base & Header Styles
+   ========================================================================== */
+.section {
+  position: relative;
+  padding: var(--section-pad-y) 0;
+  width: 100%;
+}
+
+.section__header {
+  margin-bottom: var(--space-2xl);
+}
+
+.section__header--center {
+  text-align: center;
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-caps);
+  color: var(--clr-aqua);
+  margin-bottom: var(--space-2xs);
+}
+
+.section__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--clr-daintree);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+  margin-bottom: var(--space-xs);
+}
+
+.section__subtitle {
+  font-size: var(--fs-body);
+  color: var(--clr-bluewood);
+  line-height: var(--lh-normal);
+  max-width: 680px;
+}
+
+.section__header--center .section__subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   1. About Section (.section--about)
+   ========================================================================== */
+.section--about {
+  background-color: var(--clr-whiter);
+  padding: var(--space-3xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle decorative maritime / geometric SVG pattern in background */
+.section--about::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(0, 157, 224, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.section--about::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 36, 56, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 36, 56, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 4.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.about__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__title {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-extrabold);
+  color: var(--clr-daintree);
+  line-height: 1.15;
+  margin-bottom: var(--space-md);
+}
+
+.about__desc {
+  font-size: var(--fs-body);
+  color: var(--clr-bluewood);
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.about__actions {
+  margin-top: var(--space-md);
+}
+
+/* About Visual / Graphic Card */
+.about__visual {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #002438 0%, #0085cc 60%, #009de0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle maritime graphic motif inside visual */
+.about__visual-graphic {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 2rem;
+}
+
+.about__visual-graphic svg {
+  width: 120px;
+  height: 120px;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.about__visual-badge {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  background: rgba(0, 36, 56, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 157, 224, 0.4);
+  padding: 1.25rem 1.75rem;
+  border-radius: var(--radius-md);
+  color: #ffffff;
+}
+
+.about__badge-number {
+  font-size: 2.25rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--clr-aqua);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.about__badge-text {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: var(--fw-medium);
+}
+
+/* ==========================================================================
+   2. Business Units Section (.section--business-units)
+   ========================================================================== */
+.section--business-units {
+  background-color: #ffffff;
+  padding: var(--space-3xl) 0;
+  position: relative;
+}
+
+/* 5 Cards in a Row on Desktop */
+.bu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Business Unit Card */
+.bu-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.75rem 1.5rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Card Image / Background Placeholder */
+.bu-card__image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+.bu-card:hover .bu-card__image {
+  transform: scale(1.08);
+}
+
+/* Card Bottom Dark Overlay */
+.bu-card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to top,
+    rgba(0, 36, 56, 0.98) 0%,
+    rgba(0, 36, 56, 0.75) 45%,
+    rgba(0, 36, 56, 0.25) 75%,
+    rgba(0, 36, 56, 0.1) 100%
+  );
+  transition: opacity var(--transition-normal);
+}
+
+.bu-card:hover .bu-card__overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 36, 56, 1) 0%,
+    rgba(0, 36, 56, 0.8) 50%,
+    rgba(0, 36, 56, 0.3) 80%,
+    rgba(0, 36, 56, 0.15) 100%
+  );
+}
+
+/* Card Content Container */
+.bu-card__content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Business Unit Logo Placeholder */
+.bu-card__logo {
+  max-height: 32px;
+  height: 28px;
+  width: auto;
+  max-width: 140px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+}
+
+.bu-card__logo svg,
+.bu-card__logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* Business Unit Title */
+.bu-card__title {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+
+/* Business Unit Description */
+.bu-card__desc {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  transition: opacity var(--transition-normal);
+}
+
+/* Arrow indicator on hover */
+.bu-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--clr-aqua);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+  margin-top: 0.5rem;
+  transform: translateX(0);
+  transition: transform var(--transition-fast);
+}
+
+.bu-card:hover .bu-card__link {
+  transform: translateX(4px);
+}
+
+/* 5 Distinct Color Variants for the 5 Business Units */
+/* 1. NMDC Dredging & Marine: Blue Gradient */
+.bu-card:nth-child(1) .bu-card__image,
+.bu-card--dredging .bu-card__image {
+  background: var(--bu-grad-dredging);
+}
+
+/* 2. NMDC Energy: Orange Gradient */
+.bu-card:nth-child(2) .bu-card__image,
+.bu-card--energy .bu-card__image {
+  background: var(--bu-grad-energy);
+}
+
+/* 3. NMDC Engineering: Cyan Gradient */
+.bu-card:nth-child(3) .bu-card__image,
+.bu-card--engineering .bu-card__image {
+  background: var(--bu-grad-engineering);
+}
+
+/* 4. NMDC Infra: Green Gradient */
+.bu-card:nth-child(4) .bu-card__image,
+.bu-card--infra .bu-card__image {
+  background: var(--bu-grad-infra);
+}
+
+/* 5. NMDC LTS: Beige/Gold Gradient */
+.bu-card:nth-child(5) .bu-card__image,
+.bu-card--lts .bu-card__image {
+  background: var(--bu-grad-lts);
+}
+
+/* ==========================================================================
+   3. Projects Section (.section--projects)
+   ========================================================================== */
+.section--projects {
+  background-color: var(--clr-light-grey);
+  padding: var(--space-3xl) 0;
+  position: relative;
+}
+
+.project-slider {
+  position: relative;
+  width: 100%;
+  padding-bottom: 3.5rem;
+}
+
+/* Swiper Container hook */
+#projects-swiper,
+.project-slider .swiper {
+  width: 100%;
+  overflow: visible;
+}
+
+.project-slider .swiper-wrapper {
+  display: flex;
+}
+
+.project-slider .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+/* Project Card */
+.project-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Project Card Image */
+.project-card__image {
+  position: relative;
+  height: 240px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #002438 0%, #0085cc 60%, #009de0 100%);
+}
+
+.project-card:nth-child(1) .project-card__image {
+  background: linear-gradient(135deg, #002438 0%, #0085cc 70%, #009de0 100%);
+}
+
+.project-card:nth-child(2) .project-card__image {
+  background: linear-gradient(135deg, #002438 0%, #ff6a00 80%, #ffcc00 100%);
+}
+
+.project-card:nth-child(3) .project-card__image {
+  background: linear-gradient(135deg, #002438 0%, #00b350 70%, #009de0 100%);
+}
+
+.project-card:nth-child(4) .project-card__image {
+  background: linear-gradient(135deg, #002438 0%, #D5BE9E 70%, #0085cc 100%);
+}
+
+.project-card__image picture,
+.project-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-card__image picture,
+.project-card:hover .project-card__image img {
+  transform: scale(1.05);
+}
+
+/* Project Card Content */
+.project-card__content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Tag / Category Pill */
+.project-card__tag {
+  align-self: flex-start;
+  display: inline-block;
+  background-color: var(--clr-aqua);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+}
+
+/* Project Card Title */
+.project-card__title {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: var(--clr-daintree);
+  margin-top: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.project-card__desc {
+  font-size: 0.875rem;
+  color: var(--clr-bluewood);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+/* Project Case Study Link */
+.project-card__link {
+  color: var(--clr-aqua);
+  font-weight: var(--fw-semibold);
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  transition: color var(--transition-fast), gap var(--transition-fast);
+}
+
+.project-card__link svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--transition-fast);
+}
+
+.project-card__link:hover {
+  color: var(--clr-blue);
+  gap: 0.75rem;
+}
+
+.project-card__link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Swiper Navigation Arrows & Pagination Styled for NMDC */
+.project-slider .swiper-button-next,
+.project-slider .swiper-button-prev {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-circle);
+  background-color: #ffffff;
+  color: var(--clr-daintree);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(0, 36, 56, 0.08);
+  transition: all var(--transition-fast);
+  top: auto;
+  bottom: 0;
+}
+
+.project-slider .swiper-button-prev {
+  left: calc(50% - 60px);
+}
+
+.project-slider .swiper-button-next {
+  right: calc(50% - 60px);
+}
+
+.project-slider .swiper-button-next::after,
+.project-slider .swiper-button-prev::after {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.project-slider .swiper-button-next:hover,
+.project-slider .swiper-button-prev:hover {
+  background-color: var(--clr-aqua);
+  color: #ffffff;
+  border-color: var(--clr-aqua);
+  transform: scale(1.05);
+}
+
+.project-slider .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background-color: var(--clr-daintree);
+  opacity: 0.25;
+  transition: all var(--transition-fast);
+}
+
+.project-slider .swiper-pagination-bullet-active {
+  background-color: var(--clr-aqua);
+  opacity: 1;
+  width: 24px;
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   4. Careers Section (.section--careers)
+   ========================================================================== */
+.section--careers {
+  background-color: var(--clr-daintree);
+  color: #ffffff;
+  padding: 0;
+  min-height: 420px;
+  position: relative;
+  overflow: hidden;
+}
+
+.careers__inner {
+  display: grid;
+  grid-template-columns: 0.6fr 0.4fr;
+  min-height: 420px;
+}
+
+.careers__content {
+  padding: var(--space-3xl) var(--container-pad) var(--space-3xl) max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.careers__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-extrabold);
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: var(--space-sm);
+}
+
+.careers__subtitle {
+  font-size: var(--fs-body);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.65;
+  max-width: 540px;
+  margin-bottom: var(--space-xl);
+}
+
+.careers__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Right Side Gradient Placeholder for Workforce Image */
+.careers__image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  background: linear-gradient(135deg, #0085cc 0%, #002438 70%);
+  background-size: cover;
+  background-position: center;
+}
+
+.careers__image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--clr-daintree) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.careers__image picture,
+.careers__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   5. Investor Relations Section (.section--investor)
+   ========================================================================== */
+.section--investor {
+  background-color: #ffffff;
+  padding: var(--space-3xl) 0;
+  position: relative;
+}
+
+.investor__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 4.5rem;
+}
+
+.investor__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.investor__title {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-extrabold);
+  color: var(--clr-daintree);
+  line-height: 1.15;
+  margin-bottom: var(--space-sm);
+}
+
+.investor__desc {
+  font-size: var(--fs-body);
+  color: var(--clr-bluewood);
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+}
+
+/* Stats Row with Key Metrics */
+.investor__stats {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.investor__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.investor__stat-num {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--clr-aqua);
+  line-height: 1;
+}
+
+.investor__stat-label {
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+  color: var(--clr-bluewood);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Right Side Gradient Placeholder Visual */
+.investor__visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  background: linear-gradient(135deg, #002438 0%, #263745 50%, #009de0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.investor__visual picture,
+.investor__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.investor__visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(0, 157, 224, 0.3) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   6. Sustainability Section (.section--sustainability)
+   ========================================================================== */
+.section--sustainability {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  padding: var(--space-3xl) 0;
+  background: linear-gradient(135deg, #00b350 0%, #002438 75%);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.section--sustainability::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(0, 179, 80, 0.4) 0%, transparent 60%),
+              radial-gradient(circle at 80% 80%, rgba(0, 36, 56, 0.7) 0%, transparent 70%);
+  z-index: 1;
+}
+
+.sustainability__container {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.sustainability__tag {
+  color: var(--clr-yellow);
+}
+
+.sustainability__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: var(--fw-extrabold);
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: var(--space-sm);
+}
+
+.sustainability__desc {
+  font-size: var(--fs-body);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+}
+
+/* ==========================================================================
+   7. News Section (.section--news)
+   ========================================================================== */
+.section--news {
+  background-color: var(--clr-whiter);
+  padding: var(--space-3xl) 0;
+  position: relative;
+}
+
+/* 3 Columns Grid for News */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  width: 100%;
+}
+
+/* News Card */
+.news-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* News Card Image */
+.news-card__image {
+  position: relative;
+  height: 200px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  background: linear-gradient(135deg, #002438 0%, #0085cc 60%, #009de0 100%);
+  overflow: hidden;
+}
+
+.news-card:nth-child(2) .news-card__image {
+  background: linear-gradient(135deg, #002438 0%, #263745 60%, #00b350 100%);
+}
+
+.news-card:nth-child(3) .news-card__image {
+  background: linear-gradient(135deg, #002438 0%, #ff6a00 60%, #ffcc00 100%);
+}
+
+.news-card__image picture,
+.news-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.news-card:hover .news-card__image picture,
+.news-card:hover .news-card__image img {
+  transform: scale(1.05);
+}
+
+/* News Card Content */
+.news-card__content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* News Date */
+.news-card__date {
+  font-size: 0.8rem;
+  color: #666666;
+  font-weight: var(--fw-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.4rem;
+}
+
+/* News Title */
+.news-card__title {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--clr-daintree);
+  margin: 0.35rem 0 0.65rem;
+}
+
+/* News Excerpt */
+.news-card__excerpt {
+  font-size: 0.9rem;
+  color: #555555;
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+/* News Read More Link */
+.news-card__link {
+  color: var(--clr-aqua);
+  font-weight: var(--fw-semibold);
+  font-size: 0.875rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  transition: color var(--transition-fast), gap var(--transition-fast);
+}
+
+.news-card__link svg {
+  width: 13px;
+  height: 13px;
+  transition: transform var(--transition-fast);
+}
+
+.news-card__link:hover {
+  color: var(--clr-blue);
+  gap: 0.65rem;
+}
+
+.news-card__link:hover svg {
+  transform: translateX(3px);
+}

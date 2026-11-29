@@ -1,0 +1,337 @@
+/**
+ * NMDC Group Website Clone - Header & Ticker Bar Styles
+ * File: css/header.css
+ */
+
+/* ==========================================================================
+   Financial Ticker Bar (#ticker-bar / .ticker-bar)
+   ========================================================================== */
+.ticker-bar {
+  position: relative;
+  width: 100%;
+  height: var(--ticker-height);
+  background-color: var(--clr-daintree);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  z-index: var(--z-ticker);
+  display: flex;
+  align-items: center;
+}
+
+/* Euroland IR / Stock Ticker Iframe */
+.ticker-bar iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  overflow: hidden;
+  display: block;
+  background-color: transparent;
+}
+
+/* Fallback / Native Ticker Styling */
+.ticker-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--space-md);
+  font-size: var(--fs-ticker);
+  color: #ffffff;
+}
+
+.ticker-bar__content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.ticker-bar__track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  animation: tickerMarquee 30s linear infinite;
+}
+
+.ticker-bar__track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-bar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.ticker-bar__symbol {
+  font-weight: var(--fw-bold);
+  color: var(--clr-aqua);
+}
+
+.ticker-bar__price {
+  font-weight: var(--fw-semibold);
+  color: #ffffff;
+}
+
+.ticker-bar__change {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: var(--fw-semibold);
+  font-size: 0.7rem;
+  padding: 1px 4px;
+  border-radius: var(--radius-xs);
+}
+
+.ticker-bar__change--up {
+  color: var(--clr-green);
+  background: rgba(0, 179, 80, 0.15);
+}
+
+.ticker-bar__change--down {
+  color: var(--clr-error);
+  background: rgba(233, 43, 14, 0.15);
+}
+
+.ticker-bar__timestamp {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@keyframes tickerMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Site Header (#site-header / .site-header)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  transition: background-color var(--transition-normal),
+              box-shadow var(--transition-normal),
+              height var(--transition-normal),
+              top var(--transition-normal),
+              backdrop-filter var(--transition-normal);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Offset when ticker bar sits immediately before header */
+.site-header--with-ticker {
+  top: var(--ticker-height);
+}
+
+/* Scrolled state (triggered by JavaScript on scroll) */
+.site-header--scrolled {
+  background-color: rgba(0, 36, 56, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  height: var(--header-height-scrolled);
+  box-shadow: var(--shadow-header);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+/* When scrolled past ticker bar */
+.site-header--scrolled.site-header--with-ticker {
+  top: 0;
+}
+
+/* Header Inner Container */
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+
+/* Header Logo Area */
+.header__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  max-height: 44px;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.header__logo svg,
+.header__logo img {
+  height: 40px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+  transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.header__logo:hover svg,
+.header__logo:hover img {
+  transform: scale(1.02);
+  opacity: 0.95;
+}
+
+/* Placeholder SVG logo styling */
+.header__logo-svg {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+}
+
+.header__logo-text {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-extrabold);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header__logo-accent {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background-color: var(--clr-aqua);
+  border-radius: var(--radius-xs);
+  transform: rotate(45deg);
+}
+
+.header__logo-sub {
+  font-size: 0.65rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  margin-left: 2px;
+}
+
+/* Header Action Elements (Right Side) */
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Language Switcher Pill Button (#lang-switch / .header__lang) */
+.header__lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.header__lang:hover {
+  background-color: var(--clr-aqua);
+  border-color: var(--clr-aqua);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 157, 224, 0.35);
+}
+
+.header__lang-icon {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+/* Search or Quick Links (if present in header) */
+.header__search-toggle {
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-circle);
+  transition: all var(--transition-fast);
+}
+
+.header__search-toggle:hover {
+  color: var(--clr-aqua);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Hamburger Navigation Toggle (#nav-toggle / .header__nav-toggle) */
+.header__nav-toggle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 30px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: calc(var(--z-header) + 2);
+  transition: opacity var(--transition-fast);
+}
+
+.header__nav-toggle:hover .header__nav-toggle-line {
+  background-color: var(--clr-aqua);
+}
+
+.header__nav-toggle-line {
+  width: 100%;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform var(--transition-normal),
+              opacity var(--transition-normal),
+              background-color var(--transition-normal);
+  transform-origin: center;
+}
+
+/* Hamburger active transformation to X */
+.header__nav-toggle.is-active .header__nav-toggle-line:nth-child(1) {
+  transform: translateY(11px) rotate(45deg);
+}
+
+.header__nav-toggle.is-active .header__nav-toggle-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.header__nav-toggle.is-active .header__nav-toggle-line:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+}
+
+.header__nav-toggle-label {
+  position: absolute;
+  left: -9999px;
+  visibility: hidden;
+}
