@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import layout from './data/layout.json';
 import allPages from './data/pages/all_pages.json';
+import VerificationPage from './components/VerificationPage';
 
 // Normalize path to match allPages keys
 function resolvePagePath(path) {
@@ -187,6 +188,18 @@ export function App() {
       }
     }
   }, []);
+
+  const isVerificationPage = currentPath === '/en/verification' || currentPath === '/en/verification/';
+
+  if (isVerificationPage) {
+    return (
+      <div className="site-wrapper" onClick={handleContainerClick}>
+        <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: `${layout.ticker}\n${layout.header}` }} />
+        <VerificationPage />
+        <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: layout.footer }} />
+      </div>
+    );
+  }
 
   // Full composite markup: direct children of .site-wrapper
   const fullHtml = `${layout.ticker}\n${layout.header}\n${pageData?.body || ''}\n${layout.footer}`;
