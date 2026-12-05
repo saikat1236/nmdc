@@ -55,7 +55,7 @@ export function VerificationPage() {
                   className="field"
                   value={employeeId}
                   onChange={(e) => setEmployeeId(e.target.value)}
-                  placeholder="Enter Employee ID (e.g. AN2172337)"
+                  placeholder="Enter Employee ID (e.g. AN1234567)"
                   autoComplete="off"
                   style={{
                     width: '100%',
